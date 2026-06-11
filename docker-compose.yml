@@ -1,0 +1,28 @@
+services:
+  web:
+    image: odoo:19.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=rahasia_odoo
+    restart: always
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=rahasia_odoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - ./pg-data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  odoo-data:

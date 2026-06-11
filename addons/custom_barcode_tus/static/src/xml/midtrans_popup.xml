@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!--
+        Template ini sengaja dikosongkan karena popup Midtrans
+        dihandle secara native oleh Snap.js popup.
+        
+        File ini diperlukan agar manifest assets tidak error.
+        Jika di kemudian hari ingin menambahkan custom OWL component
+        untuk popup Midtrans, template bisa didefinisikan di sini.
+    -->
+</templates>

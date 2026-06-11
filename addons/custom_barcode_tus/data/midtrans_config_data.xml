@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Default Midtrans Configuration (Sandbox)
+            Server Key dan Client Key ini adalah contoh sandbox.
+            Ganti dengan key dari dashboard Midtrans Anda:
+            https://dashboard.sandbox.midtrans.com/
+        -->
+        <record id="midtrans_config_default" model="midtrans.config">
+            <field name="name">Midtrans Payment Gateway - Toko Utama Sentosa</field>
+            <field name="server_key">YOUR_MIDTRANS_SERVER_KEY</field>
+            <field name="client_key">YOUR_MIDTRANS_CLIENT_KEY</field>
+            <field name="is_production" eval="False"/>
+            <field name="is_3ds" eval="True"/>
+            <field name="enabled_payments">gopay,shopeepay,other_qris,bca_va,bni_va,bri_va</field>
+            <field name="merchant_name">Toko Utama Sentosa</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_midtrans_config_manager,midtrans.config.manager,model_midtrans_config,point_of_sale.group_pos_manager,1,1,1,1
+access_midtrans_config_user,midtrans.config.user,model_midtrans_config,point_of_sale.group_pos_user,1,0,0,0
+access_midtrans_transaction_manager,midtrans.transaction.manager,model_midtrans_transaction,point_of_sale.group_pos_manager,1,1,1,1
+access_midtrans_transaction_user,midtrans.transaction.user,model_midtrans_transaction,point_of_sale.group_pos_user,1,1,1,0

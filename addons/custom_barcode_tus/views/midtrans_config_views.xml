@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ====================================== -->
+    <!-- Form View: Konfigurasi Midtrans         -->
+    <!-- ====================================== -->
+    <record id="view_midtrans_config_form" model="ir.ui.view">
+        <field name="name">midtrans.config.form</field>
+        <field name="model">midtrans.config</field>
+        <field name="arch" type="xml">
+            <form string="Konfigurasi Midtrans">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nama Konfigurasi"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="API Credentials">
+                            <field name="server_key" password="True"/>
+                            <field name="client_key"/>
+                        </group>
+                        <group string="Pengaturan">
+                            <field name="is_production"/>
+                            <field name="is_3ds"/>
+                            <field name="merchant_name"/>
+                        </group>
+                    </group>
+                    <group string="Metode Pembayaran">
+                        <field name="enabled_payments"
+                               placeholder="gopay,shopeepay,other_qris,bca_va,bni_va,bri_va"/>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Petunjuk Sandbox:</strong>
+                        <ol>
+                            <li>Buka <a href="https://dashboard.sandbox.midtrans.com/" target="_blank">Dashboard Sandbox Midtrans</a></li>
+                            <li>Login / Daftar akun</li>
+                            <li>Masuk ke menu <b>Settings - Access Keys</b></li>
+                            <li>Salin <b>Server Key</b> dan <b>Client Key</b> ke form ini</li>
+                            <li>Pastikan mode Production <b>TIDAK aktif</b> untuk testing</li>
+                        </ol>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ====================================== -->
+    <!-- Tree View: Konfigurasi Midtrans         -->
+    <!-- ====================================== -->
+    <record id="view_midtrans_config_tree" model="ir.ui.view">
+        <field name="name">midtrans.config.tree</field>
+        <field name="model">midtrans.config</field>
+        <field name="arch" type="xml">
+            <list string="Konfigurasi Midtrans">
+                <field name="name"/>
+                <field name="merchant_name"/>
+                <field name="is_production"/>
+                <field name="enabled_payments"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ====================================== -->
+    <!-- Action & Menu                           -->
+    <!-- ====================================== -->
+    <record id="action_midtrans_config" model="ir.actions.act_window">
+        <field name="name">Konfigurasi Midtrans</field>
+        <field name="res_model">midtrans.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada konfigurasi Midtrans
+            </p>
+            <p>
+                Klik tombol "Buat" untuk menambahkan konfigurasi Midtrans Payment Gateway.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu di bawah Point of Sale > Configuration -->
+    <menuitem
+        id="menu_midtrans_config"
+        name="Midtrans Payment"
+        parent="point_of_sale.menu_point_config_product"
+        action="action_midtrans_config"
+        sequence="100"/>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ====================================== -->
+    <!-- Form View: Log Transaksi Midtrans       -->
+    <!-- ====================================== -->
+    <record id="view_midtrans_transaction_form" model="ir.ui.view">
+        <field name="name">midtrans.transaction.form</field>
+        <field name="model">midtrans.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Detail Transaksi Midtrans" create="0">
+                <header>
+                    <field name="transaction_status" widget="statusbar"
+                           statusbar_visible="pending,settlement"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="order_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Detail Transaksi">
+                            <field name="pos_order_name" readonly="1"/>
+                            <field name="gross_amount" readonly="1"/>
+                            <field name="payment_type" readonly="1"/>
+                            <field name="midtrans_transaction_id" readonly="1"/>
+                        </group>
+                        <group string="Midtrans Info">
+                            <field name="snap_token" readonly="1"/>
+                            <field name="redirect_url" readonly="1" widget="url"/>
+                            <field name="session_id" readonly="1"/>
+                            <field name="status_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Response Data (Debug)">
+                        <field name="response_data" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ====================================== -->
+    <!-- Tree View: Log Transaksi Midtrans       -->
+    <!-- ====================================== -->
+    <record id="view_midtrans_transaction_tree" model="ir.ui.view">
+        <field name="name">midtrans.transaction.tree</field>
+        <field name="model">midtrans.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Transaksi Midtrans" create="0"
+                  decoration-success="transaction_status == 'settlement'"
+                  decoration-warning="transaction_status == 'pending'"
+                  decoration-danger="transaction_status in ('deny','cancel','expire','failure','error')">
+                <field name="create_date" string="Tanggal"/>
+                <field name="order_id"/>
+                <field name="pos_order_name"/>
+                <field name="gross_amount" sum="Total"/>
+                <field name="payment_type"/>
+                <field name="transaction_status"/>
+                <field name="status_message"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ====================================== -->
+    <!-- Search View                             -->
+    <!-- ====================================== -->
+    <record id="view_midtrans_transaction_search" model="ir.ui.view">
+        <field name="name">midtrans.transaction.search</field>
+        <field name="model">midtrans.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Cari Transaksi Midtrans">
+                <field name="order_id"/>
+                <field name="pos_order_name"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ====================================== -->
+    <!-- Action & Menu                           -->
+    <!-- ====================================== -->
+    <record id="action_midtrans_transaction" model="ir.actions.act_window">
+        <field name="name">Transaksi Midtrans</field>
+        <field name="res_model">midtrans.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Belum ada transaksi Midtrans
+            </p>
+            <p>
+                Transaksi akan muncul di sini setelah pelanggan melakukan
+                pembayaran melalui QRIS/Midtrans di POS.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu di bawah Point of Sale > Orders -->
+    <menuitem
+        id="menu_midtrans_transaction"
+        name="Transaksi Midtrans"
+        parent="point_of_sale.menu_point_root"
+        action="action_midtrans_transaction"
+        sequence="50"/>
+</odoo>
